@@ -11,15 +11,23 @@ A local-first social media & chat mockup generator inspired by Parallel (`parall
 
 ## Running Locally
 
-### Option 1 — One-Click (Windows)
-Double-click `start.bat`.
+### Option 1 — Easiest (No Install Needed!)
+Unzip the folder and double-click **`MockupStudio.html`** — it opens directly in your browser with no Node.js, terminal, or setup required.
 
-### Option 2 — Terminal
+### Option 2 — Windows Launcher
+Unzip the folder and double-click **`start.bat`**.
+- If Node.js is installed, it automatically installs dependencies on first run and starts the dev server at `http://localhost:5173`.
+- If Node.js is not installed, it automatically opens the standalone **`MockupStudio.html`**.
+
+### Option 3 — Developer Mode (Terminal)
 ```bash
 npm install
 npm run dev
 ```
-Then open `http://localhost:5173` in your browser.
+To rebuild the standalone `MockupStudio.html` after making code changes:
+```bash
+npm run build:standalone
+```
 
 ## Export & Persistence
 - Export crisp **1× – 4× PNG** images with optional transparent background or styled backdrops, or copy PNGs directly to your clipboard.

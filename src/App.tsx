@@ -181,14 +181,20 @@ export function App() {
     if (!exportRef.current) return;
     setIsExporting(true);
     try {
-      const dataUrl = await runWithSelectionCleared(() =>
-        toPng(exportRef.current!, {
-          pixelRatio: exportScale,
-          cacheBust: true,
-          backgroundColor:
-            activeProject.canvas.backdrop === 'transparent' ? undefined : undefined,
-        }),
-      );
+      const dataUrl = await runWithSelectionCleared(async () => {
+        try {
+          return await toPng(exportRef.current!, {
+            pixelRatio: exportScale,
+            cacheBust: true,
+          });
+        } catch {
+          // Fallback for file:// or offline environments where external font stylesheets cannot be read
+          return await toPng(exportRef.current!, {
+            pixelRatio: exportScale,
+            skipFonts: true,
+          });
+        }
+      });
       const link = document.createElement('a');
       const safeName = activeProject.name
         .toLowerCase()
@@ -210,12 +216,19 @@ export function App() {
     if (!exportRef.current) return;
     setIsExporting(true);
     try {
-      const blob = await runWithSelectionCleared(() =>
-        toBlob(exportRef.current!, {
-          pixelRatio: exportScale,
-          cacheBust: true,
-        }),
-      );
+      const blob = await runWithSelectionCleared(async () => {
+        try {
+          return await toBlob(exportRef.current!, {
+            pixelRatio: exportScale,
+            cacheBust: true,
+          });
+        } catch {
+          return await toBlob(exportRef.current!, {
+            pixelRatio: exportScale,
+            skipFonts: true,
+          });
+        }
+      });
       if (!blob) throw new Error('Blob generation failed');
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
       setCopiedPng(true);
